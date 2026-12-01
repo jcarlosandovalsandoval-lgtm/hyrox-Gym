@@ -1,8 +1,8 @@
-# HYROX TRACKER · V2.10
+# HYROX TRACKER · V2.11
 
 Aplicación web móvil instalable (PWA) para registrar sesiones HYROX, gimnasio, cargas, series, repeticiones, tiempos, kilómetros, medidas corporales y récords personales.
 
-## Novedades V2.10
+## Novedades V2.11
 
 - Nuevo diseño: paleta grafito, latón y salvia, tipografía serif en títulos, íconos de navegación coherentes y animaciones sobrias (respetan *reducir movimiento*).
 - Rutinas rehechas para el equipo disponible: press banca, barra olímpica, mancuernas, discos hasta 120 kg, banco abdominal, trotadora y cuerda.

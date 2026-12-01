@@ -88,7 +88,7 @@ small.note{color:var(--muted);line-height:1.5}.empty{color:var(--muted);padding:
 @media(prefers-reduced-motion:reduce){.enter>*{animation:fade 180ms ease both}.ex-art img{transform:none!important}.bar i{transition:none}}
 </style></head>
 <body>
-<header><div class="row"><div><h1>HYROX</h1><small>TRACKER · V2.11</small></div><div class="mark">H</div></div></header>
+<header><div class="row"><div><h1>HYROX</h1><small>TRACKER · V2.12</small></div><div class="mark">H</div></div></header>
 <main id="app"></main>
 <nav id="nav">
 <button data-tab="home" class="active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg>Inicio</button><button data-tab="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Rutina</button><button data-tab="log"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>Registrar</button><button data-tab="body"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 9v6m0 0l-3 5m3-5l3 5M7 12h10"/></svg>Cuerpo</button><button data-tab="prs"><svg viewBox="0 0 24 24"><path d="M3 12h18M6 8v8M9 6v12M15 6v12M18 8v8"/></svg>PR</button><button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Progreso</button><button data-tab="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg>Cuenta</button>
@@ -226,9 +226,13 @@ function queueCloudSync(){if(!supabaseClient||!cloudUser)return;clearTimeout(clo
 function mergeCloudData(remote,local){const out={};for(const key of ["logs","body","prs"]){const items=[...(Array.isArray(remote?.[key])?remote[key]:[]),...(Array.isArray(local?.[key])?local[key]:[])];const seen=new Set();out[key]=items.filter(item=>{const id=JSON.stringify(item);if(seen.has(id))return false;seen.add(id);return true})}out.done=[...new Set([...(remote?.done||[]),...(local?.done||[])])];out.base={...(remote?.base||{}),...(local?.base||{})};out.deload=[remote?.deload||"",local?.deload||""].sort().pop();return out}
 async function syncCloud(){if(!supabaseClient||!cloudUser){cloudMessage="Configura Supabase e entra con tu cuenta para sincronizar.";if(tab==="account")render();return}if(cloudSyncBusy)return;cloudSyncBusy=true;cloudMessage="Sincronizando…";if(tab==="account")render();try{const {data:row,error:readError}=await supabaseClient.from("hyrox_user_data").select("data,updated_at").eq("user_id",cloudUser.id).maybeSingle();if(readError)throw readError;const merged=mergeCloudData(row?.data||emptyData(),data);const {error:writeError}=await supabaseClient.from("hyrox_user_data").upsert({user_id:cloudUser.id,data:merged,updated_at:new Date().toISOString()},{onConflict:"user_id"});if(writeError)throw writeError;data=merged;localStorage.setItem("hyrox_v21",JSON.stringify(data));cloudMessage="Sincronización completada. Tus datos locales y de la nube fueron combinados."}catch(err){cloudMessage="No se pudo sincronizar: "+err.message+". Revisa que hayas ejecutado supabase-schema.sql y que las políticas RLS estén activas."}finally{cloudSyncBusy=false;if(tab==="account")render()}}
 function totals(){return {km:data.logs.reduce((a,x)=>a+(+x.km||0),0),mins:data.logs.reduce((a,x)=>a+(+x.minutes||0),0),volume:data.logs.reduce((a,x)=>a+(+x.kg||0)*(+x.sets||0)*(+x.reps||0),0)}}
-function art(k,name){
+function artFallback(k,name){
  if(PHOTOS.has(k))return `<img src="images/${k}.jpg" alt="${esc(name)}" loading="lazy" onload="this.classList.add('in')">`;
  return `<div class="glyph" role="img" aria-label="${esc(name)}"><svg viewBox="0 0 24 24">${GLYPHS[k]||GLYPHS.body}</svg></div>`
+}
+/* Foto propia del ejercicio: images/ex/<id>.jpg. Si no existe, usa la foto de categoría o el pictograma. */
+function art(id,k,name){
+ return `<img src="images/ex/${id}.jpg" alt="${esc(name)}" loading="lazy" data-k="${k}" onload="this.classList.add('in')" onerror="this.outerHTML=artFallback(this.dataset.k,this.alt)">`
 }
 function baseMarks(){let b={};try{b=JSON.parse(JSON.stringify(data.base||{}))}catch(e){}return {...BASE_DEFAULT,...b}}
 function oneRM(key){const base=baseMarks()[key]||0,pr=bestPRs()[CAT[key][0]];return Math.max(base,pr?pr.est:0)}
@@ -257,7 +261,7 @@ function deloadBanner(){const d=deloadInfo();if(!d.due)return"";
  return `<div class="card deload"><div class="pill" style="--accent:var(--sage)">SEMANA DE DESCARGA</div><h3>Llevas ${d.streak} semanas seguidas entrenando</h3><p class="help-text">Esta semana usa las mismas cargas pero la mitad de las series de cada ejercicio, sin llegar al límite. Así te recuperas y vuelves a progresar.</p><button class="secondary" data-deload="1">Marcar descarga hecha</button></div>`}
 function exRow(it,which){
  const [id,presc,lift]=it,c=CAT[id],nx=nextLoad(id,presc,lift),last=lastLog(c[0]);
- return `<div class="ex"><div class="ex-art">${art(c[1],c[0])}</div><div class="ex-body"><div class="ex-top"><span class="ex-tag">${c[2]}</span><span class="ex-p">${esc(presc)}</span></div><b>${esc(c[0])}</b>${nx?`<div class="ex-load">Hoy · <b>${nx.base?"≈ ":""}${fmt(nx.kg)} kg</b></div><div class="ex-why${nx.up?" up":""}">${nx.why}</div>`:""}<div class="ex-cue">${c[3]}</div>${last?`<div class="ex-last">Última vez · ${last.kg} kg · ${last.sets}×${last.reps} · ${esc(last.date)}</div>`:""}<button class="ghost" data-ex="${esc(c[0])}" data-per="${which}">Registrar</button></div></div>`
+ return `<div class="ex"><div class="ex-art">${art(id,c[1],c[0])}</div><div class="ex-body"><div class="ex-top"><span class="ex-tag">${c[2]}</span><span class="ex-p">${esc(presc)}</span></div><b>${esc(c[0])}</b>${nx?`<div class="ex-load">Hoy · <b>${nx.base?"≈ ":""}${fmt(nx.kg)} kg</b></div><div class="ex-why${nx.up?" up":""}">${nx.why}</div>`:""}<div class="ex-cue">${c[3]}</div>${last?`<div class="ex-last">Última vez · ${last.kg} kg · ${last.sets}×${last.reps} · ${esc(last.date)}</div>`:""}<button class="ghost" data-ex="${esc(c[0])}" data-per="${which}">Registrar</button></div></div>`
 }
 function sessionCard(day,which){
  const base=plans[day][which],s=(variantIdx>0&&base.alts&&base.alts[variantIdx-1])||base,am=which==="am";

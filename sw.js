@@ -1,4 +1,4 @@
-const CACHE_NAME = "hyrox-tracker-v2-8";
+const CACHE_NAME = "hyrox-tracker-v2-9";
 const APP_FILES = ["./", "./index.html", "./manifest.json", "./icons/icon-192.png", "./icons/icon-512.png", "./images/squat.jpg", "./images/press.jpg", "./images/hinge.jpg", "./images/carry.jpg", "./images/cardio.jpg", "./images/burpee.jpg", "./images/core.jpg", "./images/mobility.jpg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)).then(() => self.skipWaiting()));

@@ -1,0 +1,3 @@
+Fotos por ejercicio. Nombre del archivo = identificador del ejercicio + .jpg (por ejemplo bench.jpg).
+Si el archivo no existe, la app muestra la foto de categoría o un pictograma.
+Recomendado: cuadrada o 4:3, mínimo 600 px, menos de 300 KB.

@@ -88,7 +88,7 @@ small.note{color:var(--muted);line-height:1.5}.empty{color:var(--muted);padding:
 @media(prefers-reduced-motion:reduce){.enter>*{animation:fade 180ms ease both}.ex-art img{transform:none!important}.bar i{transition:none}}
 </style></head>
 <body>
-<header><div class="row"><div><h1>HYROX</h1><small>TRACKER · V2.9</small></div><div class="mark">H</div></div></header>
+<header><div class="row"><div><h1>HYROX</h1><small>TRACKER · V2.10</small></div><div class="mark">H</div></div></header>
 <main id="app"></main>
 <nav id="nav">
 <button data-tab="home" class="active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg>Inicio</button><button data-tab="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Rutina</button><button data-tab="log"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>Registrar</button><button data-tab="body"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 9v6m0 0l-3 5m3-5l3 5M7 12h10"/></svg>Cuerpo</button><button data-tab="prs"><svg viewBox="0 0 24 24"><path d="M3 12h18M6 8v8M9 6v12M15 6v12M18 8v8"/></svg>PR</button><button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Progreso</button><button data-tab="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg>Cuenta</button>
@@ -137,6 +137,8 @@ bbj:["Burpee broad jump","burpee","HYROX","Burpee y salto largo hacia delante; c
 thr:["Thruster con mancuernas","dumbbell","HYROX","Sentadilla profunda con las mancuernas en los hombros y empuje arriba al subir. Simula el wall ball."],
 fly:["Aperturas con mancuernas","dumbbell","PECHO","Codos ligeramente flexionados; abre hasta sentir el estiramiento del pecho y cierra como abrazando un árbol."],
 lcurl:["Curl femoral con mancuerna","dumbbell","ISQUIOS","Boca abajo en el banco con una mancuerna entre los pies; sube sin levantar la cadera y baja en 3 s."],
+dips:["Fondos en banco","body","TRÍCEPS","Manos en el borde del banco, codos hacia atrás y cerca del cuerpo; baja hasta unos 90° sin hundir los hombros."],
+curlc:["Curl concentrado","dumbbell","BÍCEPS","Sentado, codo apoyado en la cara interna del muslo; sube girando la muñeca y aprieta arriba."],
 ohe:["Extensión de tríceps sobre la cabeza","dumbbell","TRÍCEPS","Mancuerna con ambas manos, codos al frente y quietos; baja detrás de la cabeza y estira sin arquear la espalda."],
 pull:["Pullover con mancuerna","dumbbell","ESPALDA","Tumbado en el banco, brazos casi rectos; baja detrás de la cabeza sintiendo el dorsal y vuelve sin arquear la espalda."]
 };
@@ -166,7 +168,6 @@ const plans={
   ["Superserie A · pecho y espalda · alterna sin pausa; 2 min al cerrar el par",[["bench","4×6–8 · RIR 1–2",["bench",.78]],["rowb","4×8–10 · RIR 1–2",["pm",.45]]]],
   ["Superserie B · hombro y dorsal · 90 s al cerrar el par",[["mil","3×8–10 · RIR 1–2",["mil",.7]],["pull","3×10–12"]]],
   ["Superserie C · pecho y hombro lateral · 60 s al cerrar el par",[["fly","3×10–12"],["lat","3×12–15"]]],
-  ["Superserie D · tríceps y bíceps · 60 s al cerrar el par",[["ohe","3×10–12"],["curlb","3×8–10"]]],
   ["Finisher · 6 min",[["cuerda","6×(40 s saltos + 20 s pausa)"]]]])},
 "Martes":{
  am:S("Zona 2 suave",["30–35 min","RPE 4–5","En ayunas"],AM_NOTE+" Suave a propósito: esta tarde entrenas piernas pesadas.",[
@@ -179,17 +180,19 @@ const plans={
  am:S("Cargas y core Hyrox",["35 min","RPE 5–6","En ayunas"],AM_NOTE+" Poca carga para las piernas: ayer entrenaste piernas pesadas.",[
   ["Calentamiento",[["mov","5 min"],["trot","5 min suave"]]],
   ["Circuito · 4 rondas · 90 s de pausa entre rondas",[["farmer","30 m"],["flex","12"],["plank","30 s"],["cuerda","1 min"]]]]),
- pm:S("Recuperación activa",["30–35 min","RPE 2–3","Suave"],"Día para asimilar el trabajo de la semana. Sin cargas pesadas.",[
-  ["Recuperación",[["mov","15 min · cadera, tobillo y hombro"],["walk","20 min · opcional"]]]],true)},
+ pm:S("Brazos enfocados · bíceps y tríceps",["45 min","RIR 0–2","Hipertrofia"],PM_NOTE+" Los brazos se trabajan solo hoy: así llegan frescos y con más series que si se repartieran en otros días.",[
+  ["Calentamiento",[["mov","3 min · hombros, codos y muñecas"]]],
+  ["Superserie A · tríceps y bíceps · 90 s al cerrar el par",[["ohe","4×10–12 · RIR 1–2"],["curlb","4×8–10 · RIR 1–2"]]],
+  ["Superserie B · tríceps y bíceps · 60 s al cerrar el par",[["skull","3×10–12"],["curlm","3×10–12"]]],
+  ["Superserie C · tríceps y bíceps · 60 s al cerrar el par",[["dips","3×12–20"],["curlc","3×10–12 por brazo"]]]])},
 "Jueves":{
  am:S("Circuito Hyrox controlado",["35–40 min","RPE 6–7","En ayunas"],AM_NOTE,[
   ["Calentamiento",[["trot","5 min suave"],["mov","3 min"]]],
   ["Circuito Hyrox · 4 rondas · 90 s de pausa entre rondas",[["trot","500 m · RPE 6–7"],["bbj","8 saltos"],["farmer","30 m"],["thr","10 · mancuernas ligeras"]]]]),
- pm:S("Tren superior B · espalda, hombro y brazos",["60–65 min","RIR 1–2","Hipertrofia"],PM_NOTE,[
+ pm:S("Tren superior B · espalda y hombro",["60–65 min","RIR 1–2","Hipertrofia"],PM_NOTE,[
   ["Superserie A · espalda y pecho · alterna sin pausa; 2 min al cerrar el par",[["rowd","4×10–12 por lado · RIR 1–2"],["dbp","4×8–12 · RIR 1–2"]]],
   ["Superserie B · hombro lateral y posterior · 60 s al cerrar el par",[["lat","4×12–20"],["paj","3×12–15"]]],
-  ["Superserie C · tríceps y bíceps · 60 s al cerrar el par",[["skull","3×10–12"],["curlm","3×10–12"]]],
-  ["Superserie D · dorsal y core · 60 s al cerrar el par",[["pull","3×10–12"],["abs","3×15"]]]])},
+  ["Superserie C · dorsal y core · 60 s al cerrar el par",[["pull","3×10–12"],["abs","3×15"]]]])},
 "Viernes":{
  am:S("Zona 2 suave y movilidad",["35 min","RPE 4","En ayunas"],AM_NOTE+" Suave a propósito: esta tarde entrenas peso muerto.",[
   ["Bloque principal",[["trot","25 min conversacional"],["mov","10 min"]]]]),

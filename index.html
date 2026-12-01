@@ -88,7 +88,7 @@ small.note{color:var(--muted);line-height:1.5}.empty{color:var(--muted);padding:
 @media(prefers-reduced-motion:reduce){.enter>*{animation:fade 180ms ease both}.ex-art img{transform:none!important}.bar i{transition:none}}
 </style></head>
 <body>
-<header><div class="row"><div><h1>HYROX</h1><small>TRACKER · V2.7</small></div><div class="mark">H</div></div></header>
+<header><div class="row"><div><h1>HYROX</h1><small>TRACKER · V2.8</small></div><div class="mark">H</div></div></header>
 <main id="app"></main>
 <nav id="nav">
 <button data-tab="home" class="active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg>Inicio</button><button data-tab="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Rutina</button><button data-tab="log"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>Registrar</button><button data-tab="body"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 9v6m0 0l-3 5m3-5l3 5M7 12h10"/></svg>Cuerpo</button><button data-tab="prs"><svg viewBox="0 0 24 24"><path d="M3 12h18M6 8v8M9 6v12M15 6v12M18 8v8"/></svg>PR</button><button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Progreso</button><button data-tab="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg>Cuenta</button>
@@ -135,6 +135,8 @@ curlb:["Curl con barra","barbell","BÍCEPS","Codos pegados al torso, sube sin ba
 curlm:["Curl martillo","dumbbell","BÍCEPS","Agarre neutro, codos quietos y movimiento controlado."],
 bbj:["Burpee broad jump","burpee","HYROX","Burpee y salto largo hacia delante; cada repetición avanza. Aterriza suave y encadena sin prisa."],
 thr:["Thruster con mancuernas","dumbbell","HYROX","Sentadilla profunda con las mancuernas en los hombros y empuje arriba al subir. Simula el wall ball."],
+fly:["Aperturas con mancuernas","dumbbell","PECHO","Codos ligeramente flexionados; abre hasta sentir el estiramiento del pecho y cierra como abrazando un árbol."],
+lcurl:["Curl femoral con mancuerna","dumbbell","ISQUIOS","Boca abajo en el banco con una mancuerna entre los pies; sube sin levantar la cadera y baja en 3 s."],
 ohe:["Extensión de tríceps sobre la cabeza","dumbbell","TRÍCEPS","Mancuerna con ambas manos, codos al frente y quietos; baja detrás de la cabeza y estira sin arquear la espalda."],
 pull:["Pullover con mancuerna","dumbbell","ESPALDA","Tumbado en el banco, brazos casi rectos; baja detrás de la cabeza sintiendo el dorsal y vuelve sin arquear la espalda."]
 };
@@ -151,7 +153,7 @@ const BASE_DEFAULT={pm:120,sq:100,mil:45,bench:85};
 const BASE_NAMES={pm:"Peso muerto",sq:"Sentadilla",mil:"Press militar",bench:"Press banca"};
 const S=(title,meta,note,blocks,rest)=>({title,meta,note,blocks,rest:!!rest});
 const AM_NOTE="En ayunas: intensidad moderada (RPE 5–7). Bebe agua con electrolitos antes y durante; al terminar, come con 30–40 g de proteína. Si sientes mareo o debilidad, baja el ritmo o detén la sesión.";
-const PM_NOTE="Para quemar grasa y conservar músculo: cargas pesadas en lo principal (RIR 1–2: te quedan 1–2 repeticiones) y el gasto fuerte concentrado en el finisher. Cada superserie junta músculos opuestos para ahorrar tiempo sin restar rendimiento. Las cargas sugeridas son de partida: si completas todas las series con 2 repeticiones de reserva, sube 2,5 kg la próxima vez.";
+const PM_NOTE="Objetivo: crecer y definir. Series duras con 1–2 repeticiones en reserva (RIR), 6–15 repeticiones, bajada controlada de 2–3 s y técnica estricta. Cada superserie junta músculos opuestos. Progresión doble: cuando llegues al tope de repeticiones en todas las series, sube 2,5 kg. Las cargas sugeridas son de partida."
 const REST=(t,n)=>S(t,["Descanso"],n,[],true);
 /* Ítem: [id, prescripción, [marcaBase, % de la marca] opcional] */
 const plans={
@@ -160,18 +162,19 @@ const plans={
   ["Calentamiento",[["trot","8 min progresivo"],["mov","3 min · cadera y tobillos"]]],
   ["Intervalos",[["trotInt","5×3 min a RPE 7 · 2 min caminando"]]],
   ["Cierre",[["trot","5 min muy suave"]]]]),
- pm:S("Tren superior A · empuje",["55–60 min","RIR 1–2","Intenso"],PM_NOTE,[
-  ["Superserie A · pecho y espalda · alterna sin pausa; 2 min al cerrar el par",[["bench","4×5 · RIR 1–2",["bench",.82]],["rowb","4×6–8 · RIR 2",["pm",.5]]]],
-  ["Superserie B · hombro y dorsal · 90 s al cerrar el par",[["mil","3×6–8 · RIR 1–2",["mil",.78]],["pull","3×10–12"]]],
-  ["Superserie C · tríceps y bíceps · 60 s al cerrar el par",[["ohe","3×10–12"],["curlb","3×8–10"]]],
+ pm:S("Tren superior A · pecho y espalda",["60–65 min","RIR 1–2","Hipertrofia"],PM_NOTE,[
+  ["Superserie A · pecho y espalda · alterna sin pausa; 2 min al cerrar el par",[["bench","4×6–8 · RIR 1–2",["bench",.78]],["rowb","4×8–10 · RIR 1–2",["pm",.45]]]],
+  ["Superserie B · hombro y dorsal · 90 s al cerrar el par",[["mil","3×8–10 · RIR 1–2",["mil",.7]],["pull","3×10–12"]]],
+  ["Superserie C · pecho y hombro lateral · 60 s al cerrar el par",[["fly","3×10–12"],["lat","3×12–15"]]],
+  ["Superserie D · tríceps y bíceps · 60 s al cerrar el par",[["ohe","3×10–12"],["curlb","3×8–10"]]],
   ["Finisher · 6 min",[["cuerda","6×(40 s saltos + 20 s pausa)"]]]])},
 "Martes":{
  am:S("Zona 2 suave",["30–35 min","RPE 4–5","En ayunas"],AM_NOTE+" Suave a propósito: esta tarde entrenas piernas pesadas.",[
   ["Bloque principal",[["trot","30 min conversacional"],["mov","8 min · cadera y tobillos"]]]]),
- pm:S("Tren inferior A · sentadilla",["55–60 min","RIR 1–2","Intenso"],PM_NOTE,[
-  ["Fuerza",[["sq","4×5 · desc. 3 min · RIR 1–2",["sq",.8]],["rdl","3×8 · desc. 2 min · RIR 2",["pm",.65]]]],
-  ["Superserie · pantorrilla y core · 60 s al cerrar el par",[["gem","3×12–15"],["plank","3×40 s"]]],
-  ["Finisher",[["trotInc","8 min · pendiente 10–12 %"]]]])},
+ pm:S("Tren inferior A · cuádriceps",["60 min","RIR 1–2","Hipertrofia"],PM_NOTE,[
+  ["Fuerza",[["sq","4×6–8 · desc. 3 min · RIR 1–2",["sq",.75]],["rdl","3×8–10 · desc. 2 min · RIR 1–2",["pm",.6]]]],
+  ["Superserie · pantorrilla y core · 60 s al cerrar el par",[["gem","4×12–15"],["plank","4×40 s"]]],
+  ["Finisher",[["trotInc","8 min · pendiente 10–12\u00a0%"]]]])},
 "Miércoles":{
  am:S("Cargas y core Hyrox",["35 min","RPE 5–6","En ayunas"],AM_NOTE+" Poca carga para las piernas: ayer entrenaste piernas pesadas.",[
   ["Calentamiento",[["mov","5 min"],["trot","5 min suave"]]],
@@ -182,18 +185,18 @@ const plans={
  am:S("Circuito Hyrox controlado",["35–40 min","RPE 6–7","En ayunas"],AM_NOTE,[
   ["Calentamiento",[["trot","5 min suave"],["mov","3 min"]]],
   ["Circuito Hyrox · 4 rondas · 90 s de pausa entre rondas",[["trot","500 m · RPE 6–7"],["bbj","8 saltos"],["farmer","30 m"],["thr","10 · mancuernas ligeras"]]]]),
- pm:S("Tren superior B · tracción",["55–60 min","RIR 1–2","Intenso"],PM_NOTE,[
-  ["Superserie A · espalda y pecho · alterna sin pausa; 2 min al cerrar el par",[["rowd","4×8–10 por lado · RIR 2"],["dbp","3×8–10 · RIR 1–2"]]],
-  ["Superserie B · hombro lateral y posterior · 60 s al cerrar el par",[["lat","3×12–15"],["paj","3×12–15"]]],
+ pm:S("Tren superior B · espalda, hombro y brazos",["60–65 min","RIR 1–2","Hipertrofia"],PM_NOTE,[
+  ["Superserie A · espalda y pecho · alterna sin pausa; 2 min al cerrar el par",[["rowd","4×10–12 por lado · RIR 1–2"],["dbp","4×8–12 · RIR 1–2"]]],
+  ["Superserie B · hombro lateral y posterior · 60 s al cerrar el par",[["lat","4×12–20"],["paj","3×12–15"]]],
   ["Superserie C · tríceps y bíceps · 60 s al cerrar el par",[["skull","3×10–12"],["curlm","3×10–12"]]],
-  ["Finisher core · 2 rondas",[["abs","15"],["legr","12"]]]])},
+  ["Superserie D · dorsal y core · 60 s al cerrar el par",[["pull","3×10–12"],["abs","3×15"]]]])},
 "Viernes":{
  am:S("Zona 2 suave y movilidad",["35 min","RPE 4","En ayunas"],AM_NOTE+" Suave a propósito: esta tarde entrenas peso muerto.",[
   ["Bloque principal",[["trot","25 min conversacional"],["mov","10 min"]]]]),
- pm:S("Tren inferior B · peso muerto",["50–55 min","RIR 1–2","Intenso"],PM_NOTE,[
-  ["Fuerza",[["pm","4×4–5 · desc. 3 min · RIR 2",["pm",.8]],["busl","3×8–10 por pierna · desc. 90 s"]]],
+ pm:S("Tren inferior B · isquios y glúteo",["55–60 min","RIR 1–2","Hipertrofia"],PM_NOTE,[
+  ["Fuerza",[["pm","3×5–6 · desc. 3 min · RIR 1–2",["pm",.75]],["busl","3×8–12 por pierna · desc. 90 s · RIR 1–2"],["lcurl","3×10–15 · desc. 90 s"]]],
   ["Superserie · pantorrilla y core · 60 s al cerrar el par",[["gem","3×12–15"],["vup","3×10"]]],
-  ["Finisher",[["trotInc","8 min · pendiente 10–12 %"]]]])},
+  ["Finisher",[["trotInc","8 min · pendiente 10–12\u00a0%"]]]])},
 "Sábado":{
  am:S("Zona 2 y movilidad",["40 min","RPE 4–5","En ayunas"],AM_NOTE,[
   ["Bloque principal",[["trotInc","30 min cómodos · pendiente 4–6 %"],["mov","10 min"]]]]),
@@ -247,7 +250,7 @@ if(tab==="home"){const td=todayName(),tp=plans[td];html=`<section class="hero"><
 <div class="today-row" data-tone="am"><div><span class="pill">MAÑANA</span><b>${esc(tp.am.title)}</b></div><button class="secondary" data-open="${td}|am">Abrir</button></div>
 <div class="today-row" data-tone="pm"><div><span class="pill">TARDE</span><b>${esc(tp.pm.title)}</b></div><button class="secondary" data-open="${td}|pm">Abrir</button></div></div>
 <div class="card"><div class="row"><h2>Tu semana</h2><span class="pill" style="--accent:var(--brass)">${Math.min(5,data.done.length)}/5 SESIONES</span></div><div class="bar"><i style="transform:scaleX(${Math.min(1,data.done.length/5)})"></i></div>${DAYS.slice(0,5).map(d=>`<div class="day"><div class="row"><b>${d}</b><span class="pill" style="--accent:${data.done.includes(d)?"var(--sage)":"var(--muted)"}">${data.done.includes(d)?"COMPLETADO":"PLANIFICADO"}</span></div><div class="muted">AM · ${esc(plans[d].am.title)}<br>PM · ${esc(plans[d].pm.title)}</div><button class="secondary" style="margin-top:10px" data-open="${d}|${sess}">Ver día</button></div>`).join("")}</div>
-<div class="card"><h3>Cómo mejorar el proceso</h3><p class="help-text">Registra cada ejercicio con su carga real. La próxima vez verás tu última marca junto a la carga sugerida. Cuando completes todas las series con 2 repeticiones de reserva, sube 2,5 kg en los básicos (1–2 kg en mancuernas). Cada 5.ª semana haz una descarga: mismas cargas, la mitad de las series. Actualiza tus marcas base en la pestaña PR.</p><p class="help-text">Estructura: cada músculo se entrena 2 veces por semana (tren superior e inferior, unas 72 h entre repeticiones). El cardio duro va los días de tren superior; antes de piernas pesadas, cardio suave. Para recomposición: déficit moderado (300–500 kcal), 1,6–2,2 g de proteína por kg de peso y 7–9 h de sueño.</p></div>`}
+<div class="card"><h3>Cómo mejorar el proceso</h3><p class="help-text">Registra cada ejercicio con su carga real. La próxima vez verás tu última marca junto a la carga sugerida. Cuando completes todas las series con 2 repeticiones de reserva, sube 2,5 kg en los básicos (1–2 kg en mancuernas). Cada 5.ª semana haz una descarga: mismas cargas, la mitad de las series. Actualiza tus marcas base en la pestaña PR.</p><p class="help-text">Estructura: cada músculo se entrena 2 veces por semana (tren superior e inferior, unas 72 h entre repeticiones). El cardio duro va los días de tren superior; antes de piernas pesadas, cardio suave. Para recomposición: déficit leve (≈ 300 kcal; el músculo crece mejor con déficit pequeño), 1,6–2,2 g de proteína por kg de peso y 7–9 h de sueño.</p></div>`}
 if(tab==="plan"){html=`<div class="daybar">${DAYS.map(d=>`<button class="${d===selectedDay?"on":""} ${d===todayName()?"today":""} ${data.done.includes(d)?"done":""}" data-day="${d}" aria-label="${d}">${d.slice(0,3)}</button>`).join("")}</div><div class="seg"><button class="${sess==="am"?"on":""}" data-tone="am" data-sess="am">Mañana · ayunas</button><button class="${sess==="pm"?"on":""}" data-tone="pm" data-sess="pm">Tarde · intensa</button></div>${sessionCard(selectedDay,sess)}<button style="width:100%" data-ex="" data-per="${sess}">Registrar sesión</button>`}
 if(tab==="log"){html=`<div class="card"><h2>Registrar entrenamiento</h2><form id="logForm"><label>Fecha</label><input name="date" type="date" value="${today()}" required><label>Día</label><select name="day">${Object.keys(plans).map(d=>`<option ${d===selectedDay?"selected":""}>${d}</option>`).join("")}</select><label>Sesión</label><select name="period">${["HYROX mañana","GYM tarde","Recuperación"].map(o=>`<option ${o===pf.period?"selected":""}>${o}</option>`).join("")}</select><label>Ejercicio</label><input name="exercise" placeholder="Ej. Press banca" value="${esc(pf.exercise||"")}" required><div class="grid"><div><label>Carga (kg)</label><input name="kg" type="number" min="0" step=".5" value="0"></div><div><label>Series</label><input name="sets" type="number" min="0" value="0"></div><div><label>Repeticiones</label><input name="reps" type="number" min="0" value="0"></div><div><label>Tiempo (min)</label><input name="minutes" type="number" min="0" value="0"></div></div><label>Distancia (km)</label><input name="km" type="number" min="0" step=".01" value="0"><label>Notas</label><textarea name="note" placeholder="Ritmo, sensaciones, dificultad..."></textarea><button style="width:100%;margin-top:14px">Guardar registro</button></form></div><div class="card"><h3>Últimos registros</h3>${data.logs.length?data.logs.slice(-5).reverse().map(x=>`<div class="exercise"><b>${esc(x.exercise)}</b><div class="muted">${esc(x.date)} · ${esc(x.period)} · ${x.kg} kg · ${x.sets}×${x.reps} · ${x.km} km</div></div>`).join(""):'<div class="empty">Aún no hay registros.</div>'}</div>`}
 if(tab==="body"){let last=data.body.at(-1);html=`<div class="card"><h2>Seguimiento corporal</h2><form id="bodyForm"><label>Fecha</label><input name="date" type="date" value="${today()}"><label>Peso corporal (kg)</label><input name="weight" type="number" min="1" step=".1" required placeholder="Ej. 82.5"><label>Cintura (cm)</label><input name="waist" type="number" min="0" step=".1" placeholder="Opcional"><label>Pecho (cm)</label><input name="chest" type="number" min="0" step=".1" placeholder="Opcional"><label>Cadera (cm)</label><input name="hip" type="number" min="0" step=".1" placeholder="Opcional"><button style="width:100%;margin-top:14px">Guardar medición</button></form></div>${last?`<div class="card"><h3>Última medición</h3><div class="stats"><div class="stat"><b>${last.weight}</b><span>KG</span></div><div class="stat"><b>${last.waist||"—"}</b><span>CINTURA</span></div><div class="stat"><b>${last.chest||"—"}</b><span>PECHO</span></div></div></div>`:""}`}

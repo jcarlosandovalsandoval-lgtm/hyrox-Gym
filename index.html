@@ -86,9 +86,19 @@ small.note{color:var(--muted);line-height:1.5}.empty{color:var(--muted);padding:
 .today-row:first-of-type{border-top:0}
 .today-row b{display:block;font:500 17px var(--serif)}
 @media(prefers-reduced-motion:reduce){.enter>*{animation:fade 180ms ease both}.ex-art img{transform:none!important}.bar i{transition:none}}
+
+.ex-act{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rest{display:inline-flex;align-items:center;gap:4px;margin-top:8px}
+.rest button{margin:0}
+button.rb{background:none;color:var(--accent);border:1px solid var(--line2);width:34px;height:32px;padding:0;font-size:16px;border-radius:10px}
+button.rs{background:none;color:var(--text);border:1px solid var(--line2);padding:0 10px;height:32px;font-size:13px;font-weight:700;border-radius:999px;font-variant-numeric:tabular-nums}
+#restBar{position:fixed;left:10px;right:10px;bottom:calc(74px + env(safe-area-inset-bottom));z-index:20;display:none;align-items:center;gap:8px;background:#161d19f2;border:1px solid var(--brass-d);border-radius:16px;padding:10px 12px;box-shadow:0 8px 28px #0008}
+#restBar.on{display:flex}#restBar.done{border-color:var(--sage);background:#1d3a2e}
+#restBar .rb-t{flex:1;display:flex;flex-direction:column;min-width:0}#restBar small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#restBar b{font:700 26px/1.1 system-ui;font-variant-numeric:tabular-nums;color:var(--brass)}
+#restBar button.rb{width:auto;min-width:44px;padding:0 10px;height:40px}
 </style></head>
 <body>
-<header><div class="row"><div><h1>HYROX</h1><small>TRACKER · V2.12</small></div><div class="mark">H</div></div></header>
+<header><div class="row"><div><h1>HYROX</h1><small>TRACKER · V2.13</small></div><div class="mark">H</div></div></header>
 <main id="app"></main>
 <nav id="nav">
 <button data-tab="home" class="active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg>Inicio</button><button data-tab="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Rutina</button><button data-tab="log"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>Registrar</button><button data-tab="body"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 9v6m0 0l-3 5m3-5l3 5M7 12h10"/></svg>Cuerpo</button><button data-tab="prs"><svg viewBox="0 0 24 24"><path d="M3 12h18M6 8v8M9 6v12M15 6v12M18 8v8"/></svg>PR</button><button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Progreso</button><button data-tab="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg>Cuenta</button>
@@ -215,7 +225,7 @@ const allExerciseNames=()=>Object.values(CAT).map(c=>c[0]);
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
 const emptyData=()=>({logs:[],body:[],done:[],prs:[],base:{},deload:""});
-function loadData(){try{const raw=JSON.parse(localStorage.getItem("hyrox_v21")||"null");if(!raw||typeof raw!=="object")return emptyData();return {logs:Array.isArray(raw.logs)?raw.logs:[],body:Array.isArray(raw.body)?raw.body:[],done:Array.isArray(raw.done)?raw.done:[],prs:Array.isArray(raw.prs)?raw.prs:[],base:(raw.base&&typeof raw.base==='object'&&!Array.isArray(raw.base))?raw.base:{},deload:typeof raw.deload==='string'?raw.deload:""}}catch(e){return emptyData()}}
+function loadData(){try{const raw=JSON.parse(localStorage.getItem("hyrox_v21")||"null");if(!raw||typeof raw!=="object")return emptyData();const ok=a=>Array.isArray(a)?a.filter(x=>x&&typeof x==="object"):[];return {logs:ok(raw.logs),body:ok(raw.body),done:Array.isArray(raw.done)?raw.done.filter(x=>typeof x==="string"):[],prs:ok(raw.prs),base:(raw.base&&typeof raw.base==='object'&&!Array.isArray(raw.base))?raw.base:{},deload:typeof raw.deload==='string'?raw.deload:""}}catch(e){return emptyData()}}
 let data=loadData();
 let tab="home",selectedDay=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"][(new Date().getDay()+6)%7];
 function save(sync=true){try{localStorage.setItem("hyrox_v21",JSON.stringify(data));if(sync)queueCloudSync();return true}catch(e){alert("No se pudo guardar. Exporta un respaldo y libera espacio del navegador.");return false}}
@@ -259,9 +269,23 @@ function deloadInfo(){
  return{streak,due:streak>=5}}
 function deloadBanner(){const d=deloadInfo();if(!d.due)return"";
  return `<div class="card deload"><div class="pill" style="--accent:var(--sage)">SEMANA DE DESCARGA</div><h3>Llevas ${d.streak} semanas seguidas entrenando</h3><p class="help-text">Esta semana usa las mismas cargas pero la mitad de las series de cada ejercicio, sin llegar al límite. Así te recuperas y vuelves a progresar.</p><button class="secondary" data-deload="1">Marcar descarga hecha</button></div>`}
+
+/* Cronómetro de descanso por ejercicio (ajustable, se recuerda en este dispositivo) */
+const REST_DEF={PIERNAS:120,PECHO:120,ESPALDA:90,ISQUIOS:120,GLÚTEOS:90,CADERA:90,EMPUJE:90,HOMBROS:75,BÍCEPS:60,TRÍCEPS:60,CORE:45,HYROX:90,CARGA:90,"FULL BODY":90};
+function restMap(){try{const m=JSON.parse(localStorage.getItem("hyrox_rest_v1")||"{}");return m&&typeof m==="object"?m:{}}catch(e){return {}}}
+function restSecs(id,c){const v=+restMap()[id];return v>0?v:(REST_DEF[c[2]]||60)}
+function fmtT(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function restCtl(id,c){return `<div class="rest" data-rid="${id}"><button class="rb" data-rm="${id}" aria-label="Menos descanso">−</button><button class="rs" data-rs="${id}" aria-label="Iniciar descanso">⏱ <span data-rv="${id}">${fmtT(restSecs(id,c))}</span></button><button class="rb" data-rp="${id}" aria-label="Más descanso">+</button></div>`}
+function restAdjust(id,d){const c=CAT[id];if(!c)return;const v=Math.min(600,Math.max(15,restSecs(id,c)+d)),m=restMap();m[id]=v;try{localStorage.setItem("hyrox_rest_v1",JSON.stringify(m))}catch(e){}document.querySelectorAll('[data-rv="'+id+'"]').forEach(n=>n.textContent=fmtT(v))}
+let restEnd=0,restTick=null,restLabel="",restAudio=null;
+function beep(){try{restAudio=restAudio||new (window.AudioContext||window.webkitAudioContext)();const a=restAudio;[0,.25,.5].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;g.gain.value=.25;o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.15)})}catch(e){}try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}
+function restBar(){let b=document.getElementById("restBar");if(!b){b=document.createElement("div");b.id="restBar";b.innerHTML='<div class="rb-t"><small id="restName"></small><b id="restTime">0:00</b></div><button id="restMinus" class="rb">−15</button><button id="restPlus" class="rb">+15</button><button id="restStop" class="rb">✕</button>';document.body.appendChild(b);b.querySelector("#restStop").onclick=restStop;b.querySelector("#restPlus").onclick=()=>{restEnd+=15000;restDraw()};b.querySelector("#restMinus").onclick=()=>{restEnd-=15000;restDraw()}}return b}
+function restDraw(){const left=(restEnd-Date.now())/1000,b=restBar();b.classList.add("on");b.classList.toggle("done",left<=0);document.getElementById("restName").textContent=restLabel;document.getElementById("restTime").textContent=left<=0?"¡Listo!":fmtT(Math.ceil(left));if(left<=0&&restTick){clearInterval(restTick);restTick=null;beep();setTimeout(()=>{if(Date.now()>=restEnd)restStop()},8000)}}
+function restStart(id){const c=CAT[id];if(!c)return;restLabel=c[0];restEnd=Date.now()+restSecs(id,c)*1000;try{restAudio=restAudio||new (window.AudioContext||window.webkitAudioContext)();restAudio.resume&&restAudio.resume()}catch(e){}clearInterval(restTick);restTick=setInterval(restDraw,250);restDraw()}
+function restStop(){clearInterval(restTick);restTick=null;const b=document.getElementById("restBar");if(b)b.classList.remove("on","done")}
 function exRow(it,which){
  const [id,presc,lift]=it,c=CAT[id],nx=nextLoad(id,presc,lift),last=lastLog(c[0]);
- return `<div class="ex"><div class="ex-art">${art(id,c[1],c[0])}</div><div class="ex-body"><div class="ex-top"><span class="ex-tag">${c[2]}</span><span class="ex-p">${esc(presc)}</span></div><b>${esc(c[0])}</b>${nx?`<div class="ex-load">Hoy · <b>${nx.base?"≈ ":""}${fmt(nx.kg)} kg</b></div><div class="ex-why${nx.up?" up":""}">${nx.why}</div>`:""}<div class="ex-cue">${c[3]}</div>${last?`<div class="ex-last">Última vez · ${last.kg} kg · ${last.sets}×${last.reps} · ${esc(last.date)}</div>`:""}<button class="ghost" data-ex="${esc(c[0])}" data-per="${which}">Registrar</button></div></div>`
+ return `<div class="ex"><div class="ex-art">${art(id,c[1],c[0])}</div><div class="ex-body"><div class="ex-top"><span class="ex-tag">${c[2]}</span><span class="ex-p">${esc(presc)}</span></div><b>${esc(c[0])}</b>${nx?`<div class="ex-load">Hoy · <b>${nx.base?"≈ ":""}${fmt(nx.kg)} kg</b></div><div class="ex-why${nx.up?" up":""}">${nx.why}</div>`:""}<div class="ex-cue">${c[3]}</div>${last?`<div class="ex-last">Última vez · ${last.kg} kg · ${last.sets}×${last.reps} · ${esc(last.date)}</div>`:""}<div class="ex-act"><button class="ghost" data-ex="${esc(c[0])}" data-per="${which}">Registrar</button>${restCtl(id,c)}</div></div></div>`
 }
 function sessionCard(day,which){
  const base=plans[day][which],s=(variantIdx>0&&base.alts&&base.alts[variantIdx-1])||base,am=which==="am";
@@ -275,7 +299,8 @@ function bestPRs(){const best={};(data.prs||[]).forEach(x=>{const e=estimate1RM(
 function suggestedLoads(est){return [60,65,70,75,80,85].map(p=>({p,kg:Math.round(est*p/100*2)/2}))}
 let variantIdx=0,lastTab=null,prefill={},sess=new Date().getHours()<14?"am":"pm";
 const todayName=()=>DAYS[(new Date().getDay()+6)%7];
-function render(){const animate=tab!==lastTab;lastTab=tab;const pf=prefill;prefill={};document.querySelectorAll("nav button").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("active",on);b.setAttribute("aria-current",on?"page":"false")});let t=totals();let html="";
+function render(){try{renderMain()}catch(err){console.error(err);const a=document.getElementById('app');if(a)a.innerHTML='<div class="card"><h2>No se pudo mostrar esta pantalla</h2><p class="help-text">Tus datos siguen guardados en este dispositivo. Descarga un respaldo y avísame este mensaje:</p><p class="help-text"><code>'+esc(String(err&&err.message||err))+'</code></p><button id="errBackup" style="width:100%">Descargar respaldo JSON</button></div>';const b=document.getElementById('errBackup');if(b)b.onclick=exportJSON}}
+function renderMain(){const animate=tab!==lastTab;lastTab=tab;const pf=prefill;prefill={};document.querySelectorAll("nav button").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("active",on);b.setAttribute("aria-current",on?"page":"false")});let t=totals();let html="";
 if(tab==="home"){const td=todayName(),tp=plans[td];html=`<section class="hero"><div class="pill" style="--accent:var(--brass)">RECOMPOSICIÓN CORPORAL</div><h2>Constancia, no intensidad.</h2><div class="muted">Hyrox en ayunas por la mañana · fuerza intensa por la tarde</div><div class="stats"><div class="stat"><b>${data.logs.length}</b><span>REGISTROS</span></div><div class="stat"><b>${t.km.toFixed(1)}</b><span>KILÓMETROS</span></div><div class="stat"><b>${(t.volume/1000).toFixed(1)}</b><span>TONELADAS</span></div></div></section>${deloadBanner()}
 <div class="card"><div class="row"><h2>Hoy · ${td}</h2><span class="pill" style="--accent:var(--brass)">${data.done.includes(td)?"COMPLETADO":"PENDIENTE"}</span></div>
 <div class="today-row" data-tone="am"><div><span class="pill">MAÑANA</span><b>${esc(tp.am.title)}</b></div><button class="secondary" data-open="${td}|am">Abrir</button></div>
@@ -329,7 +354,7 @@ function exportJSON(){download("hyrox-tracker-backup.json",JSON.stringify(data,n
 function exportCSV(){let rows=[["fecha","dia","sesion","ejercicio","kg","series","repeticiones","minutos","km","notas"],...data.logs.map(x=>[x.date,x.day,x.period,x.exercise,x.kg,x.sets,x.reps,x.minutes,x.km,x.note])];download("hyrox-entrenamientos.csv",rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")}
 function clearData(){if(confirm("¿Borrar permanentemente los registros guardados en este dispositivo?")){data={logs:[],body:[],done:[],prs:[],base:{},deload:""};save(false);render()}}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
-$("#app").addEventListener("click",e=>{if(e.target.closest("[data-deload]")){data.deload=mondayOf(today());save();render();return}const o=e.target.closest("[data-open]");if(o){const [d,s]=o.dataset.open.split("|");selectedDay=d;sess=s;variantIdx=0;tab="plan";render();return}const dd=e.target.closest("[data-day]");if(dd){selectedDay=dd.dataset.day;variantIdx=0;render();return}const ss=e.target.closest("[data-sess]");if(ss){sess=ss.dataset.sess;variantIdx=0;render();return}const vv=e.target.closest("[data-var]");if(vv){variantIdx=+vv.dataset.var;render();return}const x=e.target.closest("[data-ex]");if(x){prefill={exercise:x.dataset.ex,period:x.dataset.per==="am"?"HYROX mañana":"GYM tarde"};tab="log";render()}});
+$("#app").addEventListener("click",e=>{{const m=e.target.closest("[data-rm]");if(m){restAdjust(m.dataset.rm,-15);return}const p=e.target.closest("[data-rp]");if(p){restAdjust(p.dataset.rp,15);return}const r=e.target.closest("[data-rs]");if(r){restStart(r.dataset.rs);return}}if(e.target.closest("[data-deload]")){data.deload=mondayOf(today());save();render();return}const o=e.target.closest("[data-open]");if(o){const [d,s]=o.dataset.open.split("|");selectedDay=d;sess=s;variantIdx=0;tab="plan";render();return}const dd=e.target.closest("[data-day]");if(dd){selectedDay=dd.dataset.day;variantIdx=0;render();return}const ss=e.target.closest("[data-sess]");if(ss){sess=ss.dataset.sess;variantIdx=0;render();return}const vv=e.target.closest("[data-var]");if(vv){variantIdx=+vv.dataset.var;render();return}const x=e.target.closest("[data-ex]");if(x){prefill={exercise:x.dataset.ex,period:x.dataset.per==="am"?"HYROX mañana":"GYM tarde"};tab="log";render()}});
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("Service worker no disponible:",err)));
 render();
 initializeCloud().then(()=>{if(cloudUser){cloudMessage="Sesión recuperada. Sincronizando datos…";syncCloud()} });

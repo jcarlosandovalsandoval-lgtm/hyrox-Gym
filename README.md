@@ -1,6 +1,11 @@
-# HYROX TRACKER · V2.12
+# HYROX TRACKER · V2.13
 
 Aplicación web móvil instalable (PWA) para registrar sesiones HYROX, gimnasio, cargas, series, repeticiones, tiempos, kilómetros, medidas corporales y récords personales.
+
+## Novedades V2.13
+
+- **Cronómetro de descanso por ejercicio:** cada ejercicio tiene ⏱ con − / + (pasos de 15 s) para regular su descanso; se guarda en el dispositivo. Al tocarlo suena y vibra al terminar.
+- La app ya no se queda vacía si hay un registro guardado dañado: los ignora y, si falla una pantalla, muestra el error con botón de respaldo.
 
 ## Novedades V2.12
 

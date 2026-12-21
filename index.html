@@ -98,12 +98,11 @@ button.rs{background:none;color:var(--text);border:1px solid var(--line2);paddin
 #restBar button.rb{width:auto;min-width:44px;padding:0 10px;height:40px}
 </style></head>
 <body>
-<header><div class="row"><div><h1>HYROX</h1><small>TRACKER · V2.13</small></div><div class="mark">H</div></div></header>
+<header><div class="row"><div><h1>HYROX</h1><small>TRACKER · V2.14</small></div><div class="mark">H</div></div></header>
 <main id="app"></main>
 <nav id="nav">
 <button data-tab="home" class="active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg>Inicio</button><button data-tab="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Rutina</button><button data-tab="log"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>Registrar</button><button data-tab="body"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 9v6m0 0l-3 5m3-5l3 5M7 12h10"/></svg>Cuerpo</button><button data-tab="prs"><svg viewBox="0 0 24 24"><path d="M3 12h18M6 8v8M9 6v12M15 6v12M18 8v8"/></svg>PR</button><button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Progreso</button><button data-tab="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg>Cuenta</button>
 </nav>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
 /* Catálogo: nombre, imagen (foto real o pictograma), grupo, indicación técnica.
@@ -351,11 +350,13 @@ ctx.strokeStyle=brass;ctx.lineWidth=2.5;ctx.lineJoin="round";ctx.beginPath();val
 ctx.fillStyle=brass;values.forEach((v,i)=>{ctx.beginPath();ctx.arc(X(i),Y(v),3.5,0,Math.PI*2);ctx.fill()})}
 function download(name,content,type){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 function exportJSON(){download("hyrox-tracker-backup.json",JSON.stringify(data,null,2),"application/json")}
-function exportCSV(){let rows=[["fecha","dia","sesion","ejercicio","kg","series","repeticiones","minutos","km","notas"],...data.logs.map(x=>[x.date,x.day,x.period,x.exercise,x.kg,x.sets,x.reps,x.minutes,x.km,x.note])];download("hyrox-entrenamientos.csv",rows.map(r=>r.map(v=>'"'+String(v??"").replaceAll('"','""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")}
+function exportCSV(){let rows=[["fecha","dia","sesion","ejercicio","kg","series","repeticiones","minutos","km","notas"],...data.logs.map(x=>[x.date,x.day,x.period,x.exercise,x.kg,x.sets,x.reps,x.minutes,x.km,x.note])];download("hyrox-entrenamientos.csv",rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")}
 function clearData(){if(confirm("¿Borrar permanentemente los registros guardados en este dispositivo?")){data={logs:[],body:[],done:[],prs:[],base:{},deload:""};save(false);render()}}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
 $("#app").addEventListener("click",e=>{{const m=e.target.closest("[data-rm]");if(m){restAdjust(m.dataset.rm,-15);return}const p=e.target.closest("[data-rp]");if(p){restAdjust(p.dataset.rp,15);return}const r=e.target.closest("[data-rs]");if(r){restStart(r.dataset.rs);return}}if(e.target.closest("[data-deload]")){data.deload=mondayOf(today());save();render();return}const o=e.target.closest("[data-open]");if(o){const [d,s]=o.dataset.open.split("|");selectedDay=d;sess=s;variantIdx=0;tab="plan";render();return}const dd=e.target.closest("[data-day]");if(dd){selectedDay=dd.dataset.day;variantIdx=0;render();return}const ss=e.target.closest("[data-sess]");if(ss){sess=ss.dataset.sess;variantIdx=0;render();return}const vv=e.target.closest("[data-var]");if(vv){variantIdx=+vv.dataset.var;render();return}const x=e.target.closest("[data-ex]");if(x){prefill={exercise:x.dataset.ex,period:x.dataset.per==="am"?"HYROX mañana":"GYM tarde"};tab="log";render()}});
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("Service worker no disponible:",err)));
 render();
-initializeCloud().then(()=>{if(cloudUser){cloudMessage="Sesión recuperada. Sincronizando datos…";syncCloud()} });
+/* Supabase se carga después y sin bloquear: si la red o el CDN fallan, la app igual funciona. */
+function loadSupabase(){return new Promise(res=>{if(window.supabase)return res();const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";sc.async=true;sc.onload=()=>res();sc.onerror=()=>res();document.head.appendChild(sc);setTimeout(res,8000)})}
+loadSupabase().then(initializeCloud).then(()=>{if(cloudUser){cloudMessage="Sesión recuperada. Sincronizando datos…";syncCloud()} });
 </script></body></html>

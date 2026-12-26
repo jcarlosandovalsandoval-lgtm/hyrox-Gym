@@ -96,12 +96,23 @@ button.rs{background:none;color:var(--text);border:1px solid var(--line2);paddin
 #restBar.on{display:flex}#restBar.done{border-color:var(--sage);background:#1d3a2e}
 #restBar .rb-t{flex:1;display:flex;flex-direction:column;min-width:0}#restBar small{color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#restBar b{font:700 26px/1.1 system-ui;font-variant-numeric:tabular-nums;color:var(--brass)}
 #restBar button.rb{width:auto;min-width:44px;padding:0 10px;height:40px}
+
+nav{grid-template-columns:repeat(8,1fr)}nav button{font-size:9px;letter-spacing:0}nav button svg{width:21px;height:21px}
+.habits{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button.hab{background:none;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:8px 12px;font-size:12.5px;font-weight:600}
+button.hab.on{color:#10241b;background:var(--sage);border-color:var(--sage)}
+.mac{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.mac div{background:#ffffff08;border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}.mac b{display:block;font:600 17px var(--serif);font-variant-numeric:tabular-nums}.mac span{font-size:9.5px;color:var(--muted);letter-spacing:.12em}
+.meal .mi,.card .mi{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.meal .row{margin-bottom:6px}.mi small{color:var(--muted);font-size:11px}.mi b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.daybar button small{display:block;font-size:9.5px;opacity:.7;margin-top:2px}
+input[type=date]{color-scheme:dark}
+.menubar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.menubar button{background:var(--panel);color:var(--muted);border:1px solid var(--line2);padding:10px 4px;font-size:14px}.menubar button.on{color:var(--brass);border-color:var(--brass-d);background:var(--panel2)}.menubar small{display:block;font-size:10px;opacity:.75;margin-top:2px;font-weight:500}
+.meal .row{flex-wrap:wrap}
 </style></head>
 <body>
-<header><div class="row"><div><h1>HYROX</h1><small>TRACKER · V2.14</small></div><div class="mark">H</div></div></header>
+<header><div class="row"><div><h1>HYROX</h1><small>TRACKER · V2.15</small></div><div class="mark">H</div></div></header>
 <main id="app"></main>
 <nav id="nav">
-<button data-tab="home" class="active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg>Inicio</button><button data-tab="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Rutina</button><button data-tab="log"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>Registrar</button><button data-tab="body"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 9v6m0 0l-3 5m3-5l3 5M7 12h10"/></svg>Cuerpo</button><button data-tab="prs"><svg viewBox="0 0 24 24"><path d="M3 12h18M6 8v8M9 6v12M15 6v12M18 8v8"/></svg>PR</button><button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Progreso</button><button data-tab="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg>Cuenta</button>
+<button data-tab="home" class="active"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg>Inicio</button><button data-tab="plan"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Rutina</button><button data-tab="meal"><svg viewBox="0 0 24 24"><path d="M7 3v7M5 3v5a2 2 0 0 0 4 0V3M7 10v11M17 3c-2.2 1.6-2.7 5.4 0 8v10"/></svg>Comida</button><button data-tab="log"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 8v8M8 12h8"/></svg>Registrar</button><button data-tab="body"><svg viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.5"/><path d="M12 9v6m0 0l-3 5m3-5l3 5M7 12h10"/></svg>Cuerpo</button><button data-tab="prs"><svg viewBox="0 0 24 24"><path d="M3 12h18M6 8v8M9 6v12M15 6v12M18 8v8"/></svg>PR</button><button data-tab="stats"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg>Progreso</button><button data-tab="account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c1-4 4-5.5 7-5.5s6 1.5 7 5.5"/></svg>Cuenta</button>
 </nav>
 <script>
 const DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"];
@@ -149,6 +160,12 @@ lcurl:["Curl femoral con mancuerna","dumbbell","ISQUIOS","Boca abajo en el banco
 dips:["Fondos en banco","body","TRÍCEPS","Manos en el borde del banco, codos hacia atrás y cerca del cuerpo; baja hasta unos 90° sin hundir los hombros."],
 curlc:["Curl concentrado","dumbbell","BÍCEPS","Sentado, codo apoyado en la cara interna del muslo; sube girando la muñeca y aprieta arriba."],
 ohe:["Extensión de tríceps sobre la cabeza","dumbbell","TRÍCEPS","Mancuerna con ambas manos, codos al frente y quietos; baja detrás de la cabeza y estira sin arquear la espalda."],
+rueda:["Rueda con barra","body","CORE","De rodillas, barra con discos pequeños: rueda hacia delante sin arquear la zona lumbar y vuelve apretando el abdomen. Llega solo hasta donde controles."],
+crunchw:["Crunch declinado con disco","bench","CORE","Disco al pecho; sube enrollando el tronco sin tirar del cuello y baja en 3 s."],
+splank:["Plancha lateral","core","CORE","Cuerpo en línea recta, cadera alta y hombro sobre el codo; no gires el tronco."],
+dead:["Dead bug","body","CORE","Espalda baja pegada al suelo; baja brazo y pierna contrarios despacio sin perder ese contacto."],
+mtn:["Escaladores","body","CORE","Manos bajo los hombros, cadera baja y rodillas al pecho a ritmo constante."],
+rus:["Giro ruso con mancuerna","dumbbell","CORE","Tronco inclinado atrás con los pies en el suelo; gira llevando la mancuerna de lado a lado desde el abdomen."],
 pull:["Pullover con mancuerna","dumbbell","ESPALDA","Tumbado en el banco, brazos casi rectos; baja detrás de la cabeza sintiendo el dorsal y vuelve sin arquear la espalda."]
 };
 const PHOTOS=new Set(["squat","press","hinge","carry","cardio","burpee","core","mobility"]);
@@ -163,7 +180,7 @@ body:'<circle cx="12" cy="5" r="2.2"/><path d="M12 8v6m0 0l-3 6m3-6l3 6M7 11h10"
 const BASE_DEFAULT={pm:120,sq:100,mil:45,bench:85};
 const BASE_NAMES={pm:"Peso muerto",sq:"Sentadilla",mil:"Press militar",bench:"Press banca"};
 const S=(title,meta,note,blocks,rest)=>({title,meta,note,blocks,rest:!!rest});
-const AM_NOTE="En ayunas: intensidad moderada (RPE 5–7). Bebe agua con electrolitos antes y durante; al terminar, come con 30–40 g de proteína. Si sientes mareo o debilidad, baja el ritmo o detén la sesión.";
+const AM_NOTE="En ayunas: intensidad moderada (RPE 5–7). Bebe agua con electrolitos antes y durante; al terminar, come tu post-entreno (pestaña Comida) con 35–45 g de proteína. Si sientes mareo o debilidad, baja el ritmo o detén la sesión.";
 const PM_NOTE="Objetivo: crecer y definir. Series duras con 1–2 repeticiones en reserva (RIR), 6–15 repeticiones, bajada controlada de 2–3 s y técnica estricta. Cada superserie junta músculos opuestos. Progresión doble: cuando llegues al tope de repeticiones en todas las series, sube 2,5 kg. Las cargas sugeridas son de partida."
 const REST=(t,n)=>S(t,["Descanso"],n,[],true);
 /* Ítem: [id, prescripción, [marcaBase, % de la marca] opcional] */
@@ -173,12 +190,13 @@ const plans={
   ["Calentamiento",[["trot","8 min progresivo"],["mov","3 min · cadera y tobillos"]]],
   ["Intervalos",[["trotInt","5×3 min a RPE 7 · 2 min caminando"]]],
   ["Cierre",[["trot","5 min muy suave"]]]]),
- pm:S("Tren superior A · pecho y espalda",["60–65 min","RIR 1–2","Hipertrofia"],PM_NOTE,[
+ pm:S("Tren superior A · pecho y espalda",["70–75 min","RIR 1–2","Hipertrofia"],PM_NOTE,[
   ["Superserie A · pecho y espalda · alterna sin pausa; 2 min al cerrar el par",[["bench","4×6–8 · RIR 1–2",["bench",.78]],["rowb","4×8–10 · RIR 1–2",["pm",.45]]]],
   ["Superserie B · hombro y dorsal · 90 s al cerrar el par",[["mil","3×8–10 · RIR 1–2",["mil",.7]],["pull","3×10–12"]]],
   ["Superserie C · pecho y hombro lateral · 60 s al cerrar el par",[["fly","3×10–12"],["lat","3×12–15"]]],
   ["Superserie D · tríceps y bíceps · 60 s al cerrar el par",[["ohe","3×10–12"],["curlb","3×8–10"]]],
-  ["Finisher · 6 min",[["cuerda","6×(40 s saltos + 20 s pausa)"]]]])},
+  ["Finisher · 6 min",[["cuerda","6×(40 s saltos + 20 s pausa)"]]],
+  ["Core de definición · 10 min · 45 s entre ejercicios",[["rueda","3×8–10"],["crunchw","3×12–15"],["splank","3×30 s por lado"]]]])},
 "Martes":{
  am:S("Zona 2 suave",["30–35 min","RPE 4–5","En ayunas"],AM_NOTE+" Suave a propósito: esta tarde entrenas piernas pesadas.",[
   ["Bloque principal",[["trot","30 min conversacional"],["mov","8 min · cadera y tobillos"]]]]),
@@ -187,9 +205,10 @@ const plans={
   ["Superserie · pantorrilla y core · 60 s al cerrar el par",[["gem","4×12–15"],["plank","4×40 s"]]],
   ["Finisher",[["trotInc","8 min · pendiente 10–12\u00a0%"]]]])},
 "Miércoles":{
- am:S("Cargas y core Hyrox",["35 min","RPE 5–6","En ayunas"],AM_NOTE+" Poca carga para las piernas: ayer entrenaste piernas pesadas.",[
+ am:S("Cargas y core Hyrox",["45 min","RPE 5–6","En ayunas"],AM_NOTE+" Poca carga para las piernas: ayer entrenaste piernas pesadas.",[
   ["Calentamiento",[["mov","5 min"],["trot","5 min suave"]]],
-  ["Circuito · 4 rondas · 90 s de pausa entre rondas",[["farmer","30 m"],["flex","12"],["plank","30 s"],["cuerda","1 min"]]]]),
+  ["Circuito · 4 rondas · 90 s de pausa entre rondas",[["farmer","30 m"],["flex","12"],["plank","30 s"],["cuerda","1 min"]]],
+  ["Core · 8 min · 30 s entre ejercicios",[["dead","3×10 por lado"],["mtn","3×30 s"],["rus","3×20"]]]]),
  pm:Object.assign(S("Recuperación activa",["30–35 min","RPE 2–3","Suave"],"Día para asimilar el trabajo de la semana. Sin cargas pesadas.",[
   ["Recuperación",[["mov","15 min · cadera, tobillo y hombro"],["walk","20 min · opcional"]]]],true),{short:"Recuperación",alts:[Object.assign(S("Brazos enfocados · bíceps y tríceps",["45 min","RIR 0–2","Hipertrofia"],PM_NOTE+" Variante opcional: úsala en lugar de la recuperación activa cuando te sientas recuperado. Es una tercera exposición semanal de brazos, así que no la hagas todas las semanas.",[
   ["Calentamiento",[["mov","3 min · hombros, codos y muñecas"]]],
@@ -208,16 +227,18 @@ const plans={
 "Viernes":{
  am:S("Zona 2 suave y movilidad",["35 min","RPE 4","En ayunas"],AM_NOTE+" Suave a propósito: esta tarde entrenas peso muerto.",[
   ["Bloque principal",[["trot","25 min conversacional"],["mov","10 min"]]]]),
- pm:S("Tren inferior B · isquios y glúteo",["55–60 min","RIR 1–2","Hipertrofia"],PM_NOTE,[
+ pm:S("Tren inferior B · isquios y glúteo",["65–70 min","RIR 1–2","Hipertrofia"],PM_NOTE,[
   ["Fuerza",[["pm","3×5–6 · desc. 3 min · RIR 1–2",["pm",.75]],["busl","3×8–12 por pierna · desc. 90 s · RIR 1–2"],["lcurl","3×10–15 · desc. 90 s"]]],
   ["Superserie · pantorrilla y core · 60 s al cerrar el par",[["gem","3×12–15"],["vup","3×10"]]],
-  ["Finisher",[["trotInc","8 min · pendiente 10–12\u00a0%"]]]])},
+  ["Finisher",[["trotInc","8 min · pendiente 10–12\u00a0%"]]],
+  ["Core de definición · 10 min · 45 s entre ejercicios",[["legr","3×12–15"],["rus","3×20"],["plank","3×45 s"]]]])},
 "Sábado":{
  am:S("Zona 2 y movilidad",["40 min","RPE 4–5","En ayunas"],AM_NOTE,[
   ["Bloque principal",[["trotInc","30 min cómodos · pendiente 4–6 %"],["mov","10 min"]]]]),
  pm:REST("Descanso","Recuperación completa. Camina si te apetece, sin buscar fatiga.")},
 "Domingo":{
- am:REST("Descanso","Sueño, comida y movilidad ligera si lo necesitas."),
+ am:S("Caminata larga",["45–60 min","RPE 3","En ayunas"],AM_NOTE+" Suma gasto sin fatiga: no la conviertas en entrenamiento.",[
+  ["Bloque principal",[["walk","45–60 min · ritmo cómodo"],["mov","5 min"]]]]),
  pm:REST("Descanso","Prepara la semana: revisa tus marcas y planifica las cargas.")}
 };
 const allExerciseNames=()=>Object.values(CAT).map(c=>c[0]);
@@ -282,6 +303,68 @@ function restBar(){let b=document.getElementById("restBar");if(!b){b=document.cr
 function restDraw(){const left=(restEnd-Date.now())/1000,b=restBar();b.classList.add("on");b.classList.toggle("done",left<=0);document.getElementById("restName").textContent=restLabel;document.getElementById("restTime").textContent=left<=0?"¡Listo!":fmtT(Math.ceil(left));if(left<=0&&restTick){clearInterval(restTick);restTick=null;beep();setTimeout(()=>{if(Date.now()>=restEnd)restStop()},8000)}}
 function restStart(id){const c=CAT[id];if(!c)return;restLabel=c[0];restEnd=Date.now()+restSecs(id,c)*1000;try{restAudio=restAudio||new (window.AudioContext||window.webkitAudioContext)();restAudio.resume&&restAudio.resume()}catch(e){}clearInterval(restTick);restTick=setInterval(restDraw,250);restDraw()}
 function restStop(){clearInterval(restTick);restTick=null;const b=document.getElementById("restBar");if(b)b.classList.remove("on","done")}
+
+/* ===== Plan Brasil: cuenta regresiva, hábitos y minutas (pesos en COCIDO) ===== */
+const TRIP_DEFAULT="2027-01-31",PLAN_DAYS=36;
+function tripDate(){try{const v=localStorage.getItem("hyrox_trip_v1");return /^\d{4}-\d{2}-\d{2}$/.test(v||"")?v:TRIP_DEFAULT}catch(e){return TRIP_DEFAULT}}
+function dayDiff(a,b){return Math.round((new Date(a+"T12:00:00")-new Date(b+"T12:00:00"))/864e5)}
+function brasilInfo(){const left=dayDiff(tripDate(),today()),n=PLAN_DAYS-left+1,wk=Math.floor((n-1)/7)+1;let ph,tip;
+ if(left<0){ph="Viaje en curso";tip="Plan terminado. Disfruta y mantén los pasos diarios."}
+ else if(left<=4){ph="Últimos días · afinado";tip="Come igual, duerme bien, menos sal y nada de alcohol. Sin ajustes bruscos de agua ni calorías."}
+ else if(n<1){ph="Aún no empieza";tip="Prepara la lista de compras de la pestaña Comida."}
+ else if(wk<=2){ph="Semanas 1–2 · base";tip="Cumple calorías y proteína; la balanza baja más rápido por el líquido inicial."}
+ else if(wk===3){ph="Semana 3 · revisión";tip="Mira tu promedio de peso: si bajó menos de 0,5 kg por semana, resta 100–150 kcal. Si bajó más de 1 kg y rindes peor, suma un poco."}
+ else if(wk===4){ph="Semana 4 · descarga";tip="Mismas cargas, la mitad de las series. Mantén la comida y la proteína; no recortes más calorías."}
+ else{ph="Semana 5 · cierre";tip="Entrena normal y mide cintura. Los últimos 4 días no cambies nada drástico."}
+ return {left,ph,tip}}
+const HABITS=[["pasos","Pasos 10.000"],["agua","Agua 3 L"],["prot","Proteína ≥ 170 g"],["sueno","Sueño 7 h o más"],["minuta","Minuta cumplida"]];
+function habitsAll(){try{const h=JSON.parse(localStorage.getItem("hyrox_habits_v1")||"{}");return h&&typeof h==="object"?h:{}}catch(e){return {}}}
+function habitsToday(){const h=habitsAll()[today()];return h&&typeof h==="object"?h:{}}
+function toggleHabit(k){const all=habitsAll(),d=today();all[d]=all[d]&&typeof all[d]==="object"?all[d]:{};all[d][k]=all[d][k]?0:1;const keys=Object.keys(all).sort().slice(-60),out={};keys.forEach(x=>out[x]=all[x]);try{localStorage.setItem("hyrox_habits_v1",JSON.stringify(out))}catch(e){}}
+function brasilCard(){const b=brasilInfo(),h=habitsToday(),done=HABITS.filter(x=>h[x[0]]).length;
+ return `<div class="card"><div class="row"><h2>Plan Brasil</h2><span class="pill" style="--accent:var(--brass)">${b.left>=0?b.left+" DÍAS":"LISTO"}</span></div><div class="muted" style="margin-top:4px"><b style="color:var(--text)">${b.ph}</b> · 2.050 kcal · 170 g+ proteína</div><p class="help-text">${b.tip}</p><div class="row" style="margin-top:6px"><b>Hábitos de hoy</b><span class="pill" style="--accent:var(--sage)">${done}/${HABITS.length}</span></div><div class="habits">${HABITS.map(x=>`<button class="hab${h[x[0]]?" on":""}" data-hab="${x[0]}" aria-pressed="${h[x[0]]?"true":"false"}">${h[x[0]]?"✓ ":""}${x[1]}</button>`).join("")}</div></div>`}
+/* alimento: [nombre, kcal, prot, grasa, carb (por 100 g), nota, gramos por unidad, nombre de la unidad, factor cocido→crudo] */
+const FOODS={
+pollo:["Pechuga de pollo cocida",165,31,3.6,0,"",0,"",1.33],pavo:["Pechuga de pavo cocida",135,30,1,0,"",0,"",1.33],
+vacuno:["Posta o lomo liso cocido",190,30,7.5,0,"",0,"",1.39],atun:["Lomitos de atún al agua (escurridos)",116,26,1,0,"lata",0,"",1],
+huevo:["Huevo duro",155,13,11,1.1,"",50,"huevo",1],clara:["Claras cocidas",52,11,.2,.7,"",0,"",1],
+arroz:["Arroz blanco cocido",130,2.7,.3,28,"",0,"",.33],papa:["Papa cocida",87,1.9,.1,20,"",0,"",1],
+fideos:["Fideos cocidos",158,5.8,.9,31,"",0,"",.45],avena:["Avena cocida con agua",71,2.5,1.5,12,"",0,"",.2],
+lentejas:["Lentejas cocidas",116,9,.4,20,"",0,"",.43],verd:["Verduras cocidas (brócoli, zapallo italiano, zanahoria)",35,2.4,.4,7,"",0,"",1],
+ens:["Ensalada de verduras (cruda)",20,1.2,.2,3.5,"",0,"",1],yogur:["Yogur griego natural sin azúcar",59,10,.4,3.6,"tal cual",0,"",1],
+platano:["Plátano",89,1.1,.3,23,"tal cual",120,"plátano",1],manzana:["Manzana",52,.3,.2,14,"tal cual",150,"manzana",1],
+frutilla:["Frutillas",32,.7,.3,7.7,"tal cual",0,"",1],pan:["Pan integral",250,10,3.5,43,"",30,"rebanada",1],
+palta:["Palta",160,2,15,9,"tal cual",0,"",1],aceite:["Aceite de oliva",884,0,100,0,"",5,"cdta",1],
+almendra:["Almendras",579,21,50,22,"tal cual",0,"",1],galleta:["Galletas de arroz",387,8,3,81,"",9,"galleta",1],
+camote:["Camote cocido",90,2,.2,21,"",0,"",1]};
+/* Tres menús que rotan: lun A · mar B · mié C · jue A · vie B · sáb C · dom A. El atún solo está en el C (2 veces por semana). */
+const MENUS={
+A:[["Post-entreno · hasta 60 min después del Hyrox",[["huevo",100],["clara",150],["avena",250],["platano",120]]],["Almuerzo · 13:00–14:00",[["pollo",200],["arroz",220],["verd",200],["aceite",5]]],["Colación · antes del gym de la tarde",[["yogur",250],["manzana",150]]],["Cena · después del gym",[["vacuno",150],["papa",230],["ens",200],["aceite",5]]]],
+B:[["Post-entreno · hasta 60 min después del Hyrox",[["yogur",250],["avena",250],["frutilla",100],["almendra",15]]],["Almuerzo · 13:00–14:00",[["pavo",170],["fideos",210],["verd",200],["aceite",5]]],["Colación · antes del gym de la tarde",[["huevo",100],["pan",60],["palta",30]]],["Cena · después del gym",[["pollo",160],["camote",230],["verd",200],["aceite",5]]]],
+C:[["Post-entreno · hasta 60 min después del Hyrox",[["huevo",100],["clara",150],["pan",60],["manzana",150]]],["Almuerzo · 13:00–14:00",[["lentejas",250],["pollo",120],["verd",200],["aceite",5]]],["Colación · antes del gym de la tarde",[["atun",100],["galleta",36],["ens",100],["platano",120]]],["Cena · después del gym",[["pavo",170],["papa",300],["verd",200],["aceite",10]]]]};
+const MENU_BY_DAY={"Lunes":"A","Martes":"B","Miércoles":"C","Jueves":"A","Viernes":"B","Sábado":"C","Domingo":"A"};
+let menuSel=null;
+function itemTot(it){const f=FOODS[it[0]],g=it[1];return [f[1]*g/100,f[2]*g/100,f[3]*g/100,f[4]*g/100]}
+function sumTot(items){return items.reduce((a,it)=>{const t=itemTot(it);return a.map((v,i)=>v+t[i])},[0,0,0,0])}
+function menuTot(k){return sumTot(MENUS[k].flatMap(m=>m[1]))}
+function itemLabel(it){const f=FOODS[it[0]],g=it[1];if(it[0]==="aceite")return `${Math.round(g/5)} cdta`;const u=f[6]?Math.round(g/f[6]*2)/2:0;const unit=u?` · ${String(u).replace(".",",")} ${f[7]}${u>1&&f[7]!=="cdta"?(f[7].endsWith("n")?"es":"s"):""}`:"";return `${g} g${unit}`}
+function shopList(){const tot={};DAYS.forEach(d=>MENUS[MENU_BY_DAY[d]].forEach(m=>m[1].forEach(it=>{tot[it[0]]=(tot[it[0]]||0)+it[1]})));
+ return Object.keys(tot).map(k=>{const f=FOODS[k],c=tot[k],raw=c*f[8];let txt;
+  if(k==="huevo")txt=`${Math.round(c/50)} huevos`;else if(k==="platano")txt=`${Math.round(c/120)} plátanos`;else if(k==="manzana")txt=`${Math.round(c/150)} manzanas`;
+  else if(k==="aceite")txt=`${Math.round(c)} g (≈ ${Math.round(c/5)} cdtas)`;else if(k==="pan")txt=`${Math.round(c/30)} rebanadas`;else if(k==="galleta")txt=`${Math.round(c/9)} galletas`;
+  else if(k==="atun")txt=`${Math.round(c/100*100)} g escurridos (≈ ${Math.max(1,Math.round(c/100))} latas)`;
+  else{const r=Math.round(raw/50)*50;txt=r>=1000?`${(r/1000).toFixed(2).replace(".",",")} kg`:`${r} g`}
+  const note=(f[8]!==1&&!["avena"].includes(k))?"en crudo":(k==="avena"?"en hojuelas (secas)":"");return [f[0].replace(/ cocid[oa]s?.*/,"").replace(/ \(.*\)/,""),txt,note]})}
+function mealView(){const td=todayName(),sel=menuSel||MENU_BY_DAY[td]||"A",tt=menuTot(sel),fm=n=>Math.round(n).toLocaleString("es-CL");
+ return `<section class="hero"><div class="pill" style="--accent:var(--brass)">MINUTAS · PLAN BRASIL</div><h2>Todo pesado en cocido.</h2><div class="muted">Pesa cada alimento ya cocinado, sin aceite extra ni salsas. Sin pescado: solo lomitos de atún al agua.</div><div class="chips" style="margin-top:12px"><span class="chip">≈ 2.050 kcal</span><span class="chip">170 g+ proteína</span><span class="chip">Mismo menú el fin de semana</span></div></section>
+<div class="card"><div class="row"><h3>Fecha del viaje</h3><input type="date" id="tripDate" value="${tripDate()}" style="width:auto;margin:0"></div><p class="help-text">${brasilInfo().left>=0?`Faltan ${brasilInfo().left} días · ${brasilInfo().ph}.`:"El viaje ya pasó."}</p></div>
+<div class="menubar">${["A","B","C"].map(k=>`<button class="${k===sel?"on":""}" data-menu="${k}">Menú ${k}<small>${DAYS.filter(d=>MENU_BY_DAY[d]===k).map(d=>d.slice(0,3)).join(" · ")}</small></button>`).join("")}</div>
+<div class="card"><div class="row"><h2>Menú ${sel}</h2><span class="pill" style="--accent:var(--sage)">${sel===MENU_BY_DAY[td]?"HOY":"OTRO DÍA"}</span></div><div class="mac"><div><b>${fm(tt[0])}</b><span>KCAL</span></div><div><b>${fm(tt[1])} g</b><span>PROT.</span></div><div><b>${fm(tt[3])} g</b><span>CARB.</span></div><div><b>${fm(tt[2])} g</b><span>GRASA</span></div></div></div>
+${MENUS[sel].map(m=>{const t=sumTot(m[1]);return `<div class="card meal"><div class="row"><b>${esc(m[0])}</b><span class="pill" style="--accent:var(--brass)">${fm(t[0])} kcal · ${fm(t[1])} g P</span></div>${m[1].map(it=>`<div class="mi"><span>${esc(FOODS[it[0]][0])}${FOODS[it[0]][5]?` <small>(${FOODS[it[0]][5]})</small>`:""}</span><b>${itemLabel(it)}</b></div>`).join("")}</div>`}).join("")}
+<div class="card"><h3>Cómo pesar en cocido</h3><p class="help-text">Cocina, deja escurrir y pesa en el plato. Si pesas en crudo, 100 g de pollo, pavo o vacuno crudos pesan unos 75 g cocidos; el arroz crudo rinde unas 3 veces, los fideos unas 2,2 veces y las lentejas unas 2,3 veces. Usa siempre el mismo método para que los números sean comparables.</p></div>
+<div class="card"><h3>Cambios que no alteran el plan</h3><p class="help-text"><b>Proteína (≈ 60 g):</b> 200 g pollo = 205 g pavo = 205 g vacuno magro = 240 g lomitos de atún.<br><b>Carbohidrato (≈ 28 g):</b> 100 g arroz = 140 g papa = 90 g fideos = 130 g camote.<br>Puedes cambiar verduras libremente. No cambies aceite, palta ni almendras sin ajustar el resto.</p></div>
+<div class="card"><h3>Lista de compras semanal</h3><p class="help-text">Para 7 días, en crudo salvo lo indicado.</p>${shopList().map(r=>`<div class="mi"><span>${esc(r[0])}${r[2]?` <small>(${r[2]})</small>`:""}</span><b>${r[1]}</b></div>`).join("")}</div>
+<div class="card"><h3>Reglas del plan</h3><p class="help-text">• Atún: máximo 3 veces por semana; el plan lo usa 2.<br>• Agua: 3 litros al día. Electrolitos antes del Hyrox en ayunas.<br>• Sal moderada y sin alcohol; los últimos 4 días antes del viaje, menos sal, sin cambios bruscos.<br>• Pésate en ayunas 3 veces por semana y usa el promedio; mide la cintura 1 vez por semana.<br>• Si te mareas, rindes peor 2 semanas seguidas o duermes mal, sube 200–300 kcal.<br>• Es una guía general de entrenamiento y nutrición, no consejo médico. Si tienes alguna condición de salud, consúltala con tu médico o nutricionista.</p></div>`}
 function exRow(it,which){
  const [id,presc,lift]=it,c=CAT[id],nx=nextLoad(id,presc,lift),last=lastLog(c[0]);
  return `<div class="ex"><div class="ex-art">${art(id,c[1],c[0])}</div><div class="ex-body"><div class="ex-top"><span class="ex-tag">${c[2]}</span><span class="ex-p">${esc(presc)}</span></div><b>${esc(c[0])}</b>${nx?`<div class="ex-load">Hoy · <b>${nx.base?"≈ ":""}${fmt(nx.kg)} kg</b></div><div class="ex-why${nx.up?" up":""}">${nx.why}</div>`:""}<div class="ex-cue">${c[3]}</div>${last?`<div class="ex-last">Última vez · ${last.kg} kg · ${last.sets}×${last.reps} · ${esc(last.date)}</div>`:""}<div class="ex-act"><button class="ghost" data-ex="${esc(c[0])}" data-per="${which}">Registrar</button>${restCtl(id,c)}</div></div></div>`
@@ -300,12 +383,13 @@ let variantIdx=0,lastTab=null,prefill={},sess=new Date().getHours()<14?"am":"pm"
 const todayName=()=>DAYS[(new Date().getDay()+6)%7];
 function render(){try{renderMain()}catch(err){console.error(err);const a=document.getElementById('app');if(a)a.innerHTML='<div class="card"><h2>No se pudo mostrar esta pantalla</h2><p class="help-text">Tus datos siguen guardados en este dispositivo. Descarga un respaldo y avísame este mensaje:</p><p class="help-text"><code>'+esc(String(err&&err.message||err))+'</code></p><button id="errBackup" style="width:100%">Descargar respaldo JSON</button></div>';const b=document.getElementById('errBackup');if(b)b.onclick=exportJSON}}
 function renderMain(){const animate=tab!==lastTab;lastTab=tab;const pf=prefill;prefill={};document.querySelectorAll("nav button").forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle("active",on);b.setAttribute("aria-current",on?"page":"false")});let t=totals();let html="";
-if(tab==="home"){const td=todayName(),tp=plans[td];html=`<section class="hero"><div class="pill" style="--accent:var(--brass)">RECOMPOSICIÓN CORPORAL</div><h2>Constancia, no intensidad.</h2><div class="muted">Hyrox en ayunas por la mañana · fuerza intensa por la tarde</div><div class="stats"><div class="stat"><b>${data.logs.length}</b><span>REGISTROS</span></div><div class="stat"><b>${t.km.toFixed(1)}</b><span>KILÓMETROS</span></div><div class="stat"><b>${(t.volume/1000).toFixed(1)}</b><span>TONELADAS</span></div></div></section>${deloadBanner()}
+if(tab==="home"){const td=todayName(),tp=plans[td];html=`<section class="hero"><div class="pill" style="--accent:var(--brass)">RECOMPOSICIÓN CORPORAL</div><h2>Constancia, no intensidad.</h2><div class="muted">Hyrox en ayunas por la mañana · fuerza intensa por la tarde</div><div class="stats"><div class="stat"><b>${data.logs.length}</b><span>REGISTROS</span></div><div class="stat"><b>${t.km.toFixed(1)}</b><span>KILÓMETROS</span></div><div class="stat"><b>${(t.volume/1000).toFixed(1)}</b><span>TONELADAS</span></div></div></section>${brasilCard()}${deloadBanner()}
 <div class="card"><div class="row"><h2>Hoy · ${td}</h2><span class="pill" style="--accent:var(--brass)">${data.done.includes(td)?"COMPLETADO":"PENDIENTE"}</span></div>
 <div class="today-row" data-tone="am"><div><span class="pill">MAÑANA</span><b>${esc(tp.am.title)}</b></div><button class="secondary" data-open="${td}|am">Abrir</button></div>
 <div class="today-row" data-tone="pm"><div><span class="pill">TARDE</span><b>${esc(tp.pm.title)}</b>${tp.pm.alts?`<span class="muted">o ${tp.pm.alts.map(x=>esc(x.short.toLowerCase())).join(" / ")}</span>`:""}</div><button class="secondary" data-open="${td}|pm">Abrir</button></div></div>
 <div class="card"><div class="row"><h2>Tu semana</h2><span class="pill" style="--accent:var(--brass)">${Math.min(5,data.done.length)}/5 SESIONES</span></div><div class="bar"><i style="transform:scaleX(${Math.min(1,data.done.length/5)})"></i></div>${DAYS.slice(0,5).map(d=>`<div class="day"><div class="row"><b>${d}</b><span class="pill" style="--accent:${data.done.includes(d)?"var(--sage)":"var(--muted)"}">${data.done.includes(d)?"COMPLETADO":"PLANIFICADO"}</span></div><div class="muted">AM · ${esc(plans[d].am.title)}<br>PM · ${esc(plans[d].pm.title)}</div><button class="secondary" style="margin-top:10px" data-open="${d}|${sess}">Ver día</button></div>`).join("")}</div>
-<div class="card"><h3>Cómo mejorar el proceso</h3><p class="help-text">Registra cada ejercicio con su carga real. La app calcula sola tu próxima carga: si completas todas las series en el tope de repeticiones, sube 2,5 kg (2 kg en mancuernas, 5 kg en sentadilla, peso muerto y rumano); si no, mantiene el peso y te dice cuántas repeticiones buscar. Tras 5 semanas seguidas entrenando te avisa de la descarga. Actualiza tus marcas base en la pestaña PR.</p><p class="help-text">Estructura: cada músculo se entrena 2 veces por semana (tren superior e inferior, unas 72 h entre repeticiones). El cardio duro va los días de tren superior; antes de piernas pesadas, cardio suave. Para recomposición: déficit leve (≈ 300 kcal; el músculo crece mejor con déficit pequeño), 1,6–2,2 g de proteína por kg de peso y 7–9 h de sueño.</p></div>`}
+<div class="card"><h3>Cómo mejorar el proceso</h3><p class="help-text">Registra cada ejercicio con su carga real. La app calcula sola tu próxima carga: si completas todas las series en el tope de repeticiones, sube 2,5 kg (2 kg en mancuernas, 5 kg en sentadilla, peso muerto y rumano); si no, mantiene el peso y te dice cuántas repeticiones buscar. Tras 5 semanas seguidas entrenando te avisa de la descarga. Actualiza tus marcas base en la pestaña PR.</p><p class="help-text">Estructura: cada músculo se entrena 2 veces por semana (tren superior e inferior, unas 72 h entre repeticiones). El cardio duro va los días de tren superior; antes de piernas pesadas, cardio suave. Para recomposición: déficit moderado de 500–600 kcal mientras dure el plan Brasil (más que eso cuesta músculo), 1,6–2,2 g de proteína por kg de peso y 7–9 h de sueño.</p></div>`}
+if(tab==="meal"){html=mealView()}
 if(tab==="plan"){html=`${deloadBanner()}<div class="daybar">${DAYS.map(d=>`<button class="${d===selectedDay?"on":""} ${d===todayName()?"today":""} ${data.done.includes(d)?"done":""}" data-day="${d}" aria-label="${d}">${d.slice(0,3)}</button>`).join("")}</div><div class="seg"><button class="${sess==="am"?"on":""}" data-tone="am" data-sess="am">Mañana · ayunas</button><button class="${sess==="pm"?"on":""}" data-tone="pm" data-sess="pm">Tarde</button></div>${(()=>{const bs=plans[selectedDay][sess];return bs.alts?`<div class="seg variants" role="group" aria-label="Variante del día"><button class="${variantIdx===0?"on":""}" data-var="0">${bs.short}</button>${bs.alts.map((x,i)=>`<button class="${variantIdx===i+1?"on":""}" data-var="${i+1}">${x.short}</button>`).join("")}</div>`:""})()}${sessionCard(selectedDay,sess)}<button style="width:100%" data-ex="" data-per="${sess}">Registrar sesión</button>`}
 if(tab==="log"){html=`<div class="card"><h2>Registrar entrenamiento</h2><form id="logForm"><label>Fecha</label><input name="date" type="date" value="${today()}" required><label>Día</label><select name="day">${Object.keys(plans).map(d=>`<option ${d===selectedDay?"selected":""}>${d}</option>`).join("")}</select><label>Sesión</label><select name="period">${["HYROX mañana","GYM tarde","Recuperación"].map(o=>`<option ${o===pf.period?"selected":""}>${o}</option>`).join("")}</select><label>Ejercicio</label><input name="exercise" placeholder="Ej. Press banca" value="${esc(pf.exercise||"")}" required><div class="grid"><div><label>Carga (kg)</label><input name="kg" type="number" min="0" step=".5" value="0"></div><div><label>Series</label><input name="sets" type="number" min="0" value="0"></div><div><label>Repeticiones</label><input name="reps" type="number" min="0" value="0"></div><div><label>Tiempo (min)</label><input name="minutes" type="number" min="0" value="0"></div></div><label>Distancia (km)</label><input name="km" type="number" min="0" step=".01" value="0"><label>Notas</label><textarea name="note" placeholder="Ritmo, sensaciones, dificultad..."></textarea><button style="width:100%;margin-top:14px">Guardar registro</button></form></div><div class="card"><h3>Últimos registros</h3>${data.logs.length?data.logs.slice(-5).reverse().map(x=>`<div class="exercise"><b>${esc(x.exercise)}</b><div class="muted">${esc(x.date)} · ${esc(x.period)} · ${x.kg} kg · ${x.sets}×${x.reps} · ${x.km} km</div></div>`).join(""):'<div class="empty">Aún no hay registros.</div>'}</div>`}
 if(tab==="body"){let last=data.body.at(-1);html=`<div class="card"><h2>Seguimiento corporal</h2><form id="bodyForm"><label>Fecha</label><input name="date" type="date" value="${today()}"><label>Peso corporal (kg)</label><input name="weight" type="number" min="1" step=".1" required placeholder="Ej. 82.5"><label>Cintura (cm)</label><input name="waist" type="number" min="0" step=".1" placeholder="Opcional"><label>Pecho (cm)</label><input name="chest" type="number" min="0" step=".1" placeholder="Opcional"><label>Cadera (cm)</label><input name="hip" type="number" min="0" step=".1" placeholder="Opcional"><button style="width:100%;margin-top:14px">Guardar medición</button></form></div>${last?`<div class="card"><h3>Última medición</h3><div class="stats"><div class="stat"><b>${last.weight}</b><span>KG</span></div><div class="stat"><b>${last.waist||"—"}</b><span>CINTURA</span></div><div class="stat"><b>${last.chest||"—"}</b><span>PECHO</span></div></div></div>`:""}`}
@@ -324,6 +408,7 @@ if(tab==="stats"){html=`<div class="card"><h2>Progreso y rendimiento</h2><div cl
 $("#app").innerHTML=html;$("#app").className=animate?"enter":"";if(animate)window.scrollTo(0,0);
 document.querySelectorAll(".ex-art img").forEach(i=>{if(i.complete&&i.naturalWidth)i.classList.add("in")});
 if($("#baseForm"))$("#baseForm").onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target));const b={};for(const k of Object.keys(BASE_NAMES)){const v=Number(o[k]);if(v>0)b[k]=v}data.base=b;save();render()};
+if($("#tripDate"))$("#tripDate").onchange=e=>{const v=e.target.value;if(/^\d{4}-\d{2}-\d{2}$/.test(v)){try{localStorage.setItem("hyrox_trip_v1",v)}catch(x){}}render()};
 if($("#daySelect"))$("#daySelect").onchange=e=>{selectedDay=e.target.value;render()};
 if($("#logForm"))$("#logForm").onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));["kg","sets","reps","minutes","km"].forEach(k=>o[k]=Number(o[k]||0));data.logs.push(o);if(!data.done.includes(o.day))data.done.push(o.day);save();tab="stats";render()};
 if($("#prForm"))$("#prForm").onsubmit=e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));o.exercise=o.exercise.trim();o.kg=Number(o.kg);o.reps=Number(o.reps);if(o.reps<1||o.reps>10){alert("Para esta estimación utiliza entre 1 y 10 repeticiones.");return}data.prs=data.prs||[];data.prs.push(o);save();render()};
@@ -353,7 +438,7 @@ function exportJSON(){download("hyrox-tracker-backup.json",JSON.stringify(data,n
 function exportCSV(){let rows=[["fecha","dia","sesion","ejercicio","kg","series","repeticiones","minutos","km","notas"],...data.logs.map(x=>[x.date,x.day,x.period,x.exercise,x.kg,x.sets,x.reps,x.minutes,x.km,x.note])];download("hyrox-entrenamientos.csv",rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n"),"text/csv;charset=utf-8")}
 function clearData(){if(confirm("¿Borrar permanentemente los registros guardados en este dispositivo?")){data={logs:[],body:[],done:[],prs:[],base:{},deload:""};save(false);render()}}
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
-$("#app").addEventListener("click",e=>{{const m=e.target.closest("[data-rm]");if(m){restAdjust(m.dataset.rm,-15);return}const p=e.target.closest("[data-rp]");if(p){restAdjust(p.dataset.rp,15);return}const r=e.target.closest("[data-rs]");if(r){restStart(r.dataset.rs);return}}if(e.target.closest("[data-deload]")){data.deload=mondayOf(today());save();render();return}const o=e.target.closest("[data-open]");if(o){const [d,s]=o.dataset.open.split("|");selectedDay=d;sess=s;variantIdx=0;tab="plan";render();return}const dd=e.target.closest("[data-day]");if(dd){selectedDay=dd.dataset.day;variantIdx=0;render();return}const ss=e.target.closest("[data-sess]");if(ss){sess=ss.dataset.sess;variantIdx=0;render();return}const vv=e.target.closest("[data-var]");if(vv){variantIdx=+vv.dataset.var;render();return}const x=e.target.closest("[data-ex]");if(x){prefill={exercise:x.dataset.ex,period:x.dataset.per==="am"?"HYROX mañana":"GYM tarde"};tab="log";render()}});
+$("#app").addEventListener("click",e=>{{const hb=e.target.closest("[data-hab]");if(hb){toggleHabit(hb.dataset.hab);render();return}const mn=e.target.closest("[data-menu]");if(mn){menuSel=mn.dataset.menu;render();return}const m=e.target.closest("[data-rm]");if(m){restAdjust(m.dataset.rm,-15);return}const p=e.target.closest("[data-rp]");if(p){restAdjust(p.dataset.rp,15);return}const r=e.target.closest("[data-rs]");if(r){restStart(r.dataset.rs);return}}if(e.target.closest("[data-deload]")){data.deload=mondayOf(today());save();render();return}const o=e.target.closest("[data-open]");if(o){const [d,s]=o.dataset.open.split("|");selectedDay=d;sess=s;variantIdx=0;tab="plan";render();return}const dd=e.target.closest("[data-day]");if(dd){selectedDay=dd.dataset.day;variantIdx=0;render();return}const ss=e.target.closest("[data-sess]");if(ss){sess=ss.dataset.sess;variantIdx=0;render();return}const vv=e.target.closest("[data-var]");if(vv){variantIdx=+vv.dataset.var;render();return}const x=e.target.closest("[data-ex]");if(x){prefill={exercise:x.dataset.ex,period:x.dataset.per==="am"?"HYROX mañana":"GYM tarde"};tab="log";render()}});
 if("serviceWorker" in navigator && location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(err=>console.warn("Service worker no disponible:",err)));
 render();
 /* Supabase se carga después y sin bloquear: si la red o el CDN fallan, la app igual funciona. */

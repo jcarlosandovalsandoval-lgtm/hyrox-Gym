@@ -1,6 +1,12 @@
-# HYROX TRACKER · V2.14
+# HYROX TRACKER · V2.15
 
 Aplicación web móvil instalable (PWA) para registrar sesiones HYROX, gimnasio, cargas, series, repeticiones, tiempos, kilómetros, medidas corporales y récords personales.
+
+## Novedades V2.15 · Plan Brasil
+
+- **Nueva pestaña Comida:** tres menús (A, B, C) que rotan, con todos los alimentos pesados en cocido, calorías y macros calculados, equivalencias, lista de compras semanal y reglas. Sin pescado salvo lomitos de atún al agua (solo 2 veces por semana).
+- **Plan Brasil en Inicio:** cuenta regresiva, fase de la semana (base, revisión, descarga, cierre, últimos días) y 5 hábitos diarios. La fecha del viaje se edita en la pestaña Comida.
+- **Rutina:** nuevos bloques de core de definición (lunes y viernes por la tarde, miércoles por la mañana) y caminata larga el domingo.
 
 ## Novedades V2.14
 
